@@ -1,0 +1,4 @@
+interface:
+  display_name: "记忆大师"
+  short_description: "主动维护可溯源的工作情报 Wiki。"
+  default_prompt: "使用 $information-steward 扫描最近工作信息，更新我的工作情报 Wiki，只在高价值变化时提醒我。"

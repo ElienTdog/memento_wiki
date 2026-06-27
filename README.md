@@ -1,0 +1,94 @@
+# 记忆大师：主动工作情报 Wiki
+
+记忆大师是一套面向办公 AI 助手的“主动工作情报 Wiki”配置方案。它把飞书群聊、会议纪要、妙记、文档更新、文章链接和临时想法，整理成可溯源、可关联、可持续更新的个人工作情报系统。
+
+这个项目的目标不是做一个普通收藏夹或摘要机器人，而是让 AI 助手持续维护：
+
+- 原文证据；
+- 结构化情报账本；
+- 项目、问题、概念、人物之间的关系；
+- 问题状态和用户注意力状态；
+- 可阅读的 Wiki 页面；
+- 每日摘要、每周周报和高价值主动提醒。
+
+## 核心特点
+
+1. **证据优先**：所有正式结论、推断和建议都必须能追溯到原始来源。
+2. **分层记忆**：长期记忆只存稳定偏好和别名；事实、状态、关系以多维表格和 Wiki 为准。
+3. **关系与状态建模**：不仅保存内容，还维护项目、问题、概念、人物、待办之间的关系。
+4. **时间演变**：同一问题会随新证据持续更新，不用新摘要覆盖旧事实。
+5. **注意力状态分离**：“用户已看提醒”不等于“问题已经解决”。
+6. **主动但克制**：每小时扫描，但只有高价值变化才即时提醒，其余进入日报和周报。
+7. **适配 Karpathy LLM Wiki 思路**：保留原始来源，使用 LLM 维护可读 Wiki，并增加办公场景所需的扫描游标、状态、触达和账本层。
+
+## 目录结构
+
+```text
+.
+├── README.md
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── SETUP.md
+│   ├── OPERATIONS.md
+│   ├── VALIDATION.md
+│   └── REUSE_GUIDE.md
+├── information-steward/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   └── references/
+│       ├── active-operations.md
+│       ├── data-model.md
+│       └── wiki-conventions.md
+├── aime-proactive-wiki/
+│   ├── AGENT.md
+│   ├── assistant-identity.md
+│   ├── assistant-personality.md
+│   ├── user-profile.md
+│   ├── long-term-memory.md
+│   ├── guided-prompts.md
+│   ├── custom-assistant-config.md
+│   ├── bootstrap-task.md
+│   ├── hourly-scan-task.md
+│   ├── daily-brief-task.md
+│   ├── weekly-lint-task.md
+│   └── deployment-map.md
+└── dist/
+    └── aime-upload-notes/skill-upload-fields.md
+```
+
+## 快速开始
+
+1. 将 `information-steward/` 打包为 Skill zip，并上传到 AIME 的技能配置页。
+2. 按 `aime-proactive-wiki/deployment-map.md` 配置助理的用户档案、助手身份、助手人格、工作区规则和长期记忆。
+3. 运行 `aime-proactive-wiki/bootstrap-task.md` 完成一次性初始化。
+4. 创建三个定时任务：
+   - 工作日每小时主动情报扫描；
+   - 工作日 09:15 每日摘要；
+   - 每周五 17:30 周报与 Wiki 健康检查。
+5. 按 `docs/VALIDATION.md` 做初始化、低信号扫描、高信号测试和健康检查。
+
+详细步骤见 [docs/SETUP.md](docs/SETUP.md)。
+
+## 适用场景
+
+- 工作群聊里散落着项目风险、待办、决定和背景信息；
+- 会议纪要和文档更新很多，但用户没有时间逐条阅读；
+- 用户经常转发文章、帖子、链接，希望之后能找回和理解；
+- 项目、问题、概念分散在多个群和文档中，缺少统一脉络；
+- 用户希望 AI 不只是“记住”，而是主动追踪、关联、归纳和提醒。
+
+## 设计边界
+
+- 不把普通闲聊写入长期 Wiki；
+- 不把没有来源的信息写成事实；
+- 不默认扫描单聊、生活群聊或公司级知识库全量；
+- 不用“已看”代替“已解决”；
+- 不在工具失败时伪报完成；
+- 不把本项目当作不可修改的产品代码，它更像一套可复用的 AI 助手配置蓝图。
+
+## 版本状态
+
+当前为 `v1.0`：已覆盖 Skill、助理配置模板、定时任务、数据模型、Wiki 规范和验收流程。
+
+部署到真实办公环境前，请根据组织权限、数据合规和信息安全要求调整扫描范围。
+

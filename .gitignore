@@ -1,0 +1,6 @@
+.DS_Store
+
+# Generated upload artifacts
+dist/*.zip
+dist/jiyi-dashi-skill/
+
