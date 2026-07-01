@@ -58,7 +58,7 @@
 
 ## 快速开始
 
-1. 将 `information-steward/` 打包为 Skill zip，并上传到 AIME 的技能配置页。
+1. 将 `information-steward/` 打包为 Skill zip，并上传到 AIME 的技能配置页（其他的buddy类产品肯定也行，不过我没试过）。
 2. 按 `aime-proactive-wiki/deployment-map.md` 配置助理的用户档案、助手身份、助手人格、工作区规则和长期记忆。
 3. 运行 `aime-proactive-wiki/bootstrap-task.md` 完成一次性初始化。
 4. 创建三个定时任务：
