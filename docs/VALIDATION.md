@@ -36,6 +36,8 @@
 
 - `Sources` 写入来源；
 - `Intelligence Items` 抽取事实、风险、决定、待办；
+- 高信号内容先抽出一个或多个原子事件型 item，而不是只保存整段摘要；
+- 事件型 item 记录 `event_type`、`target_objects`、`previous_state`、`new_state`、`user_relevance_reason` 等关键字段；未知字段可留空或标记待确认；
 - `Objects` 创建或更新项目、问题、概念等对象；
 - `Relations` 写入关系；
 - `Wiki Pages` 登记页面；

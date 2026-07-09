@@ -63,6 +63,7 @@
 
 - 原文层 / 情报账本层 / Wiki 层；
 - Sources / Intelligence Items / Objects / Relations / Attention / Wiki Pages / Activity Log / Scan Sources；
+- 先抽取原子工作事件，再归属到项目、问题、人物、概念或主题；
 - 事实、观点、假设、推断、决定、待办、风险分级；
 - 对象状态和用户注意力状态分离；
 - 扫描游标成功后才推进；

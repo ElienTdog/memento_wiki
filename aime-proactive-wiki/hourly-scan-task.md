@@ -15,6 +15,7 @@
 - 群聊读取使用当前用户授权身份；如果 Bot 身份不能读群，记录权限缺口，不要伪报已扫描。
 - 会议和妙记按时间窗口补扫，不使用无法稳定解析用户身份的参与人参数。
 - 读取账本历史记录必须完整分页，不能只读前 200 条后就做去重。
-- 入库前识别用户点名、待办、决定、风险、阻塞、截止时间和会议背景，写入合理的 `item_type`、`importance`、`user_relevance`、`status`。
+- 入库前先抽取原子工作事件，再识别用户点名、待办、决定、风险、阻塞、截止时间和会议背景，写入合理的 `item_type`、`event_type`、`target_objects`、`importance`、`user_relevance`、`user_relevance_reason`、`status`。
+- 事件型 item 用来表达变化，项目、问题、人物、概念或主题用来归类；不要把整段聊天压成一个笼统事件包。
 - 无论提醒发送、跳过还是失败，都写入 Activity Log，说明候选数量、命中门槛、跳过原因或失败错误。
 - 生成运行报告或等价记录，至少包含 `high_signal_ingested`、`failed_sources`、`immediate_alert` 和 `activity_log` 状态。
