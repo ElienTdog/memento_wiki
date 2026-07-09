@@ -28,6 +28,7 @@
 ├── README.md
 ├── docs/
 │   ├── ARCHITECTURE.md
+│   ├── PRODUCT_STRATEGY.md
 │   ├── SETUP.md
 │   ├── OPERATIONS.md
 │   ├── VALIDATION.md
@@ -69,6 +70,8 @@
 
 详细步骤见 [docs/SETUP.md](docs/SETUP.md)。
 
+如果要从可运行配置继续推进到更完整的产品形态，见 [docs/PRODUCT_STRATEGY.md](docs/PRODUCT_STRATEGY.md)。
+
 ## 适用场景
 
 - 工作群聊里散落着项目风险、待办、决定和背景信息；
@@ -91,4 +94,3 @@
 当前为 `v1.0`：已覆盖 Skill、助理配置模板、定时任务、数据模型、Wiki 规范和验收流程。
 
 部署到真实办公环境前，请根据组织权限、数据合规和信息安全要求调整扫描范围。
-
