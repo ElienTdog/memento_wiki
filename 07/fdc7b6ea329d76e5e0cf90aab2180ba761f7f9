@@ -1,0 +1,33 @@
+aime-proactive-wiki/hourly-scan-task.md
+  s_3af9f9bd1a27ae::t_45d9ee1f8d8a1a 18-19
+docs/ARCHITECTURE.md
+  s_3af9f9bd1a27ae::t_bfa2a31f726002 21,68,94
+docs/REUSE_GUIDE.md
+  s_3af9f9bd1a27ae::t_8f20e1678c4edc 66
+docs/VALIDATION.md
+  s_3af9f9bd1a27ae::t_42fa061e6d2754 39-40
+information-steward/SKILL.md
+  s_3af9f9bd1a27ae::t_cb68e06c7a5e69 44-50,60-61
+information-steward/references/active-operations.md
+  s_3af9f9bd1a27ae::t_fe36cce5a4f976 34-37,48-49
+information-steward/references/data-model.md
+  s_3af9f9bd1a27ae::t_bb534ae06a6a20 37,42-65,163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "07fdc7b6ea329d76e5e0cf90aab2180ba761f7f9",
+  "prompts": {},
+  "sessions": {
+    "s_3af9f9bd1a27ae": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f4794-aa90-7062-8d8e-1be1c43a65c2",
+        "model": "unknown"
+      },
+      "human_author": "ElienTdog <ElienTdog@users.noreply.github.com>"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
