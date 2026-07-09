@@ -1,0 +1,49 @@
+README.md
+  s_9b040b52d62e71::t_979b5b7e6c481e 31,73-74
+aime-proactive-wiki/custom-assistant-config.md
+  s_3af9f9bd1a27ae::t_96d32ae712665b 40-48
+aime-proactive-wiki/deployment-map.md
+  s_3af9f9bd1a27ae::t_3508c155e134e2 23-24,44-45
+aime-proactive-wiki/hourly-scan-task.md
+  s_3af9f9bd1a27ae::t_bc9e693914d0f0 3-4,7,12-20
+dist/aime-upload-notes/skill-upload-fields.md
+  s_3af9f9bd1a27ae::t_98ba8e1bacb75d 82-98
+docs/OPERATIONS.md
+  s_3af9f9bd1a27ae::t_866ea50831fa1c 118-171
+docs/PRODUCT_STRATEGY.md
+  s_9b040b52d62e71::t_9921938be0391c 1-275
+docs/REUSE_GUIDE.md
+  s_3af9f9bd1a27ae::t_feb2161938315d 19-28,52-59
+docs/SETUP.md
+  s_3af9f9bd1a27ae::t_fb0146981297be 120-127
+docs/VALIDATION.md
+  s_3af9f9bd1a27ae::t_3813085cf2f19d 67-83,92-93,98
+information-steward/references/active-operations.md
+  s_3af9f9bd1a27ae::t_bba89535e3ac10 40-50,69-76
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "fb55be4eb210d18fb3644db09d8fa8356b486423",
+  "prompts": {},
+  "sessions": {
+    "s_3af9f9bd1a27ae": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f4794-aa90-7062-8d8e-1be1c43a65c2",
+        "model": "unknown"
+      },
+      "human_author": "ElienTdog <ElienTdog@users.noreply.github.com>"
+    },
+    "s_9b040b52d62e71": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019f1da5-bb2a-7b91-a6ed-d8d39fbe77c2",
+        "model": "unknown"
+      },
+      "human_author": "ElienTdog <ElienTdog@users.noreply.github.com>"
+    }
+  },
+  "attestation_metadata": {},
+  "remote_transcripts": {}
+}
