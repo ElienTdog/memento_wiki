@@ -33,7 +33,7 @@ information-steward Skill
         │
         ▼
 定时任务
-  ├─ 每小时扫描
+  ├─ 每 10 分钟扫描
   ├─ 每日摘要
   └─ 每周周报与 lint
 ```
@@ -70,48 +70,26 @@ Karpathy 的 LLM Wiki 思路强调：
 - 主动提醒和日报周报机制；
 - “用户已看”与“问题已解决”的分离。
 
-## 三层存储
+## 三层项目知识架构
 
-### 1. 原文层
+知识按 raw → wiki/entity → project 维护；任务按 project → wiki/entity → raw 按需读取。表格和文档是承载工具，不是独立知识层。
 
-保存可追溯来源：
+```mermaid
+flowchart LR
+  R[raw：原始对话 / 文档 / 纪要快照] -->|提取并引用原文| E[wiki/entity：时间 / 状态 / 项目归属的事件]
+  E -->|基于事件聚合| P[project：描述 / 进展 / 问题 / 状态]
+  P -->|任务需要细节时| E
+  E -->|需要证据和完整要求时| R
+```
 
-- 群聊消息；
-- 会议纪要；
-- 妙记；
-- 飞书文档；
-- 文章链接；
-- 用户手动输入；
-- 原文快照。
+| 层 | 飞书主表 | 可读入口 | 权威内容 |
+|---|---|---|---|
+| raw | 复用 Sources | 原文快照/原始入口 | 原始正文、版本、来源时间、采集状态 |
+| wiki/entity | 复用 Intelligence Items 事件视图 | 事件记录，复杂事件页 | 原子事件、时间、状态、项目归属和证据定位 |
+| project | 新增 Projects | 项目页与项目索引 | 基于事件的项目背景、进展、问题、决定和下一步 |
 
-原文层只追加，不随意改写。
+旧八表保留，增加 Projects 后为九表。Objects 保留人物/概念/问题域等辅助对象，旧项目对象指向 Projects；Relations 维护有依据的依赖/支持/反驳；Attention 保持用户已读与客观状态分离；Wiki Pages、Activity Log、Scan Sources 负责索引、审计和增量游标。
 
-### 2. 情报账本层
+原文低信号也保存，但不形成事件/项目噪声。事件引用 raw，项目关键结论引用事件；反向关联使 raw 可以反查事件和项目。项目覆盖截止与聚合时间分离，不能以新生成摘要掩盖旧证据/失败来源。
 
-使用飞书多维表格维护结构化信息：
-
-- `Sources`：来源；
-- `Intelligence Items`：事件、事实、观点、假设、风险、待办等信息单元；事件型 item 表达一次原子工作变化；
-- `Objects`：项目、问题、概念、人物等对象；
-- `Relations`：对象之间的关系；
-- `Attention`：用户注意力状态；
-- `Wiki Pages`：Wiki 页面索引；
-- `Activity Log`：活动日志；
-- `Scan Sources`：扫描来源与游标。
-
-详细字段见 `information-steward/references/data-model.md`。
-
-### 3. Wiki 层
-
-Wiki 是用户阅读和提问时的主要界面，包含：
-
-- 总览页；
-- 项目页；
-- 问题页；
-- 概念页；
-- 人物页；
-- 洞察页；
-- 索引页；
-- 活动日志页。
-
-Wiki 页面是“当前最好的可读综合”，不是唯一事实来源。重要判断仍然必须链接到账本和原始来源。
+数据字段见 [data-model.md](../information-steward/references/data-model.md)，任务背景读取见 [project-context.md](../information-steward/references/project-context.md)，现有资源迁移见 [THREE_LAYER_MIGRATION.md](THREE_LAYER_MIGRATION.md)。

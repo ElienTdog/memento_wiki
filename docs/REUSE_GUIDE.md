@@ -54,15 +54,15 @@
 - 群聊读取身份是否可用；
 - 会议和妙记是否能按时间窗口查询；
 - 多维表格超过 200 条后是否仍能完整分页读取；
-- 每小时任务是否输出 `high_signal_ingested`、`failed_sources`、`immediate_alert` 和 `activity_log`；
+- 每 10 分钟任务是否输出 `high_signal_ingested`、`failed_sources`、`immediate_alert` 和 `activity_log`；
 - Activity Log 是否能记录即时提醒候选、命中门槛、跳过原因和发送失败。
 
 ## 不建议替换的核心结构
 
 以下结构建议保留：
 
-- 原文层 / 情报账本层 / Wiki 层；
-- Sources / Intelligence Items / Objects / Relations / Attention / Wiki Pages / Activity Log / Scan Sources；
+- raw 原文层 / wiki/entity 事件层 / project 项目层；
+- Sources / Intelligence Items / Projects / Objects / Relations / Attention / Wiki Pages / Activity Log / Scan Sources；
 - 先抽取原子工作事件，再归属到项目、问题、人物、概念或主题；
 - 事实、观点、假设、推断、决定、待办、风险分级；
 - 对象状态和用户注意力状态分离；
