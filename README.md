@@ -45,6 +45,7 @@
 │   └── references/
 │       ├── active-operations.md
 │       ├── data-model.md
+│       ├── event-resolution.md
 │       ├── wiki-conventions.md
 │       └── project-context.md
 ├── aime-proactive-wiki/
@@ -74,6 +75,8 @@
    - 工作日 09:15 每日摘要；
    - 每周五 17:30 周报与 Wiki 健康检查。
 5. 按 `docs/VALIDATION.md` 做初始化、低信号扫描、高信号测试和健康检查。
+
+事件提取的补旧/续接/新建判断见 [事件提取与事项续接协议](information-steward/references/event-resolution.md)：稳定输入去重、跨群跨时间候选召回、正反证据比较、四类判定、待审计续跑和关系纠错。上传 Skill 与扫描正文时应一并更新；本地规则修改不代表线上任务已生效。
 
 详细步骤见 [docs/SETUP.md](docs/SETUP.md)。
 

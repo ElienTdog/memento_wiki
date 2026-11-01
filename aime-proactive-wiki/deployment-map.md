@@ -11,7 +11,7 @@
 | 助手人格 | `assistant-personality.md` | 粘贴全文；定义记忆大师怎么表达和互动 |
 | 工作区规则 | `AGENT.md` | 粘贴全文；作为不可违背的硬规则 |
 | 长期记忆 | `long-term-memory.md` | 粘贴全文或按需摘录；只保存长期稳定信息 |
-| Skill | `../information-steward/` | 导入整个目录，或将 `SKILL.md` 与四个 references 一并提供给记忆大师 |
+| Skill | `../information-steward/` | 导入整个目录，或将 `SKILL.md` 与五个 references（含 event-resolution.md）一并提供给记忆大师 |
 
 ## 推荐配置顺序
 

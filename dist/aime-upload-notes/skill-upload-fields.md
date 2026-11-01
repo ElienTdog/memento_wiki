@@ -13,6 +13,7 @@
 - `SKILL.md`
 - `references/active-operations.md`
 - `references/data-model.md`
+- `references/event-resolution.md`
 - `references/wiki-conventions.md`
 - `references/project-context.md`
 - `agents/openai.yaml`
@@ -58,9 +59,11 @@
 12. 扫描先去重保存授权范围内全部新增 raw；只将工作信号抽为带时间、状态、项目归属和原文定位的事件，再基于事件更新项目描述、进展和问题。低信号只进 raw。
 13. 后续任何项目任务先读 Projects 和项目页；需要具体事项再查事件，需要完整原始依据再查 raw。项目背景足够则直接执行，不强行读全量 raw。
 14. 项目关键结论链接事件，事件链接 raw；反向查询能从 raw 回到事件和项目。标出覆盖截止和缺口，无法获取的正文不声称已读。
+15. 事件写入前遵守 event-resolution.md：先查稳定输入键，再召回已有事项并比较正反证据，决定补旧事件、同事项新事件、独立事项或待确认。补证据不改旧 event_key；新变化沿用事项 topic_key 并新建事件；待确认有持久记录和复查入口，检索失败不视为无历史。
 
 具体数据模型、Wiki 页面规范和定时运行协议请遵守 zip 中的 references：
 - references/data-model.md
+- references/event-resolution.md
 - references/wiki-conventions.md
 - references/active-operations.md
 - references/project-context.md
