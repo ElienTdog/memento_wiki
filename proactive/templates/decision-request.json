@@ -1,0 +1,14 @@
+{
+  "request_id": null,
+  "task_id": null,
+  "plan_revision": null,
+  "expected_owner_identity": null,
+  "question": null,
+  "options": [],
+  "recommendation": null,
+  "impact": null,
+  "completed_artifact_refs": [],
+  "actions": [{"action_id": null, "target": null, "payload": null}],
+  "expires_at": null,
+  "notification_receipt": null
+}

@@ -1,0 +1,21 @@
+# 只登记在实际后台环境验证的能力。示例项初始不可用。
+schema_version: 1
+capabilities:
+  - capability_id: null
+    actual_tool_or_skill: null
+    available: false
+    verified_at: null
+    executor_identity: null
+    input_contract: null
+    output_contract: null
+    supported_actions: []
+    target_scope: []
+    readback_method: null
+    idempotency_support: null
+    unknown_result_recovery: null
+runtime:
+  durable_records_verified: false
+  serial_dispatch_verified: false
+  target_write_exclusion_verified: false
+  owner_receipt_verified: false
+  evidence_refs: []

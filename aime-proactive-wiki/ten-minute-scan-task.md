@@ -19,3 +19,7 @@
 - 即时提醒仅按原有高价值门槛，发送/跳过/失败都写 Activity Log；无候选保持静默。
 
 运行报告至少包括 raw_captured、raw_incomplete、events_created、events_updated、projects_updated、unassigned_events、event_resolution_counts（supplement/continue/new/pending）、resolution_failed、pending_resolution_sources、coverage_through、failed_sources、cursor_committed、immediate_alert、activity_log，并兼容 high_signal_ingested。失败写明来源、层、影响范围和补扫起点。
+
+## 开放分析与执行衔接
+
+如本人已配置主动模式，三层维护完成后执行 [主动调度增量](../proactive/dispatch-task.md)。配置任务正文时粘贴增量全文。仅本入口派发和续办，使用实际可靠串行机制，按任务与目标互斥。采集游标与派发/执行独立记账。日报、周报补扫跳过此阶段。

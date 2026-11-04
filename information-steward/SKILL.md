@@ -22,6 +22,7 @@ description: "Maintain 记忆大师's three-layer Feishu project Wiki: immutable
 - 更新事件记录和项目页：读取 [wiki-conventions.md](references/wiki-conventions.md)。
 - 初始化、每 10 分钟扫描、日报、周报或补扫：读取 [active-operations.md](references/active-operations.md)。
 - 用户要求执行与项目有关的任何任务：先读取 [project-context.md](references/project-context.md)，执行项目 → 事件 → raw 的按需下查。
+- 指定扫描调度入口需要派发已配置的主动工作时：读取 [proactive-hook.md](references/proactive-hook.md)，衔接已安装的主动执行协议。
 
 没有对应工具或权限时，记录能力缺口，不伪造已读取、已迁移、已创建或已运行。
 

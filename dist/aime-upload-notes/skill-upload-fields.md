@@ -16,9 +16,12 @@
 - `references/event-resolution.md`
 - `references/wiki-conventions.md`
 - `references/project-context.md`
+- `references/proactive-hook.md`
 - `agents/openai.yaml`
 
 不要把用户档案、助手身份、助手人格、工作区规则、长期记忆和定时任务文件混入 Skill zip。这些应配置在助理配置页或任务触发器中。
+
+开放规划改造另上传三个独立包 `memento-action-planner.zip`、`memento-task-executor.zip`、`memento-task-reviewer.zip`，或单个 `memento-proactive.zip`，两种方式择一。每个包根目录直接有 SKILL.md。名称和场景用包内元数据；如需手填指令，使用各自 SKILL.md 全文。完整建表、规则与定时配置见 `docs/AIME_PROACTIVE_WIKI_CONFIG.md`。
 
 ## 技能名称
 

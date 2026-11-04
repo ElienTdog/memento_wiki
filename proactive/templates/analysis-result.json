@@ -1,0 +1,31 @@
+{
+  "assessment_id": null,
+  "input_refs": [],
+  "context_read_path": [],
+  "candidate_tasks": [],
+  "decisions": [{
+    "disposition": null,
+    "proposal_id": null,
+    "task_id": null,
+    "supporting_evidence": [],
+    "opposing_evidence": [],
+    "reason": null,
+    "goal": null,
+    "gaps": [],
+    "steps": [{
+      "step_id": null,
+      "capability_id": null,
+      "inputs": {},
+      "target_refs": [],
+      "allowed_fields_or_blocks": [],
+      "authorization_version": null,
+      "executor_identity": null,
+      "expected_result": null,
+      "depends_on": [],
+      "permission": "needs_decision"
+    }],
+    "acceptance": [{"criterion_id": null, "requirement": null, "check_method": null}],
+    "stop_conditions": [],
+    "resume_condition": null
+  }]
+}

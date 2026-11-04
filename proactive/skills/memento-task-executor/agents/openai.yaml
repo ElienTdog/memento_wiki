@@ -1,0 +1,4 @@
+interface:
+  display_name: "Memento 任务执行"
+  short_description: "按项目预授权推进执行单，持久保存实际结果并在需要本人决定时等待"
+  default_prompt: "使用 $memento-task-executor 从持久执行单继续当前获准步骤。"

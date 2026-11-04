@@ -1,0 +1,35 @@
+{
+  "task_id": null,
+  "proposal_id": null,
+  "project_id": null,
+  "project_ref": null,
+  "target_refs": [],
+  "source_refs": [],
+  "goal": {"outcome": null, "value": null},
+  "plan_revision": 1,
+  "plan": {"steps": [], "stop_conditions": [], "revision_reason": null},
+  "acceptance": [],
+  "authorization_ref": null,
+  "state": "queued",
+  "checkpoint": {
+    "current_step_id": null,
+    "step_results": [],
+    "action_record_shape": {
+      "step_id": null, "state": null, "action_id": null, "action_revision": 1,
+      "payload_snapshot": null, "expected_target_version": null,
+      "authorization_version": null, "executor_identity": null,
+      "attempt_started_at": null, "side_effect_status": "unknown",
+      "actual_object_id": null, "actual_tool_receipt_ref": null,
+      "actual_target_version": null, "readback_evidence_refs": [],
+      "recovery_locator": null, "failure_reason": null
+    },
+    "transient_retries": {}, "rework_rounds": 0,
+    "processing_round_id": null, "restart_reason": null
+  },
+  "decision": {"request": null, "receipt": null},
+  "artifacts": [],
+  "due_at": null,
+  "next_check_at": null,
+  "resume_condition": null,
+  "updated_at": null
+}

@@ -2,5 +2,11 @@
 
 # Generated upload artifacts
 dist/*.zip
+!dist/jiyi-dashi-skill.zip
+!dist/memento-action-planner.zip
+!dist/memento-task-executor.zip
+!dist/memento-task-reviewer.zip
+!dist/memento-proactive.zip
+!dist/memento-aime-handoff.zip
 dist/jiyi-dashi-skill/
 

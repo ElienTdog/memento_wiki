@@ -11,7 +11,9 @@
 | 助手人格 | `assistant-personality.md` | 粘贴全文；定义记忆大师怎么表达和互动 |
 | 工作区规则 | `AGENT.md` | 粘贴全文；作为不可违背的硬规则 |
 | 长期记忆 | `long-term-memory.md` | 粘贴全文或按需摘录；只保存长期稳定信息 |
-| Skill | `../information-steward/` | 导入整个目录，或将 `SKILL.md` 与五个 references（含 event-resolution.md）一并提供给记忆大师 |
+| Skill | `../information-steward/` | 导入整个目录，包含所有 references（含 event-resolution.md 与 proactive-hook.md） |
+
+开放规划与执行改造使用 [AIME 完整配置手册](../docs/AIME_PROACTIVE_WIKI_CONFIG.md)，其中提供新增 Action Runs、授权、三个主动 Skill 和定时任务全文。主动包用 `python3 proactive/build_delivery.py` 生成，上传说明见 [交付源](../proactive/README.md)。
 
 ## 推荐配置顺序
 

@@ -15,6 +15,10 @@
 
 已有 Wiki 改造时，直接把 [三层改造配置方案](docs/THREE_LAYER_WIKI_CONFIG.md) 发给记忆大师。该文档包含配置正文、九表字段、页面模板、迁移步骤、定时任务和验收要求，可单独转发。
 
+升级为开放规划与自主执行时，使用 [完整方案](docs/PROACTIVE_AGENT_DESIGN.md) 和 [AIME 配置手册](docs/AIME_PROACTIVE_WIKI_CONFIG.md)。三个 Skill、项目授权和执行单模板位于 [proactive](proactive/README.md)，上传包通过 `python3 proactive/build_delivery.py` 生成；验证边界见 [交付校验](docs/PROACTIVE_VALIDATION.md)。
+
+直接交给 AIME：[交接总包 ZIP](dist/memento-aime-handoff.zip)。其中包含三个独立 Skill、合并入口、information-steward、配置手册及验收材料；独立模块和合并入口择一安装。
+
 ## 核心特点
 
 1. **证据优先**：所有正式结论、推断和建议都必须能追溯到原始来源。
