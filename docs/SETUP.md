@@ -1,6 +1,6 @@
 # 部署配置指南
 
-本文说明如何把记忆大师 1.0 配置到 AIME 或类似办公 AI 助手中。
+本文说明如何把记忆大师 2.0 配置到 AIME 或类似办公 AI 助手中。
 
 ## 1. 准备 Skill 包
 
@@ -14,6 +14,7 @@ agents/openai.yaml
 references/active-operations.md
 references/data-model.md
 references/wiki-conventions.md
+references/project-context.md
 ```
 
 不要把 `aime-proactive-wiki/` 中的用户档案、工作区规则、长期记忆、定时任务文件放进 Skill zip。它们属于助理配置，不是 Skill 本体。
@@ -37,7 +38,7 @@ zip -r ../jiyi-dashi-skill.zip .
 ### 使用场景
 
 ```text
-用于把飞书群聊、会议纪要、妙记、飞书文档、知识库、文章链接和用户临时想法整理成可溯源、可关联、可持续更新的主动工作情报 Wiki。适用于信息收录、每小时增量扫描、项目/问题/概念页更新、每日摘要、每周周报、Wiki 健康检查，以及在高价值变化时主动提醒用户。
+用于维护 raw 原文、wiki/entity 具体事件、project 项目总结三层 Wiki。适用于每 10 分钟增量扫描、事件提取、项目进展/问题维护，以及执行任何项目任务前先获取项目背景，再按需下查事件和原文；支持日报、周报和高价值提醒。
 ```
 
 ### 指令
@@ -79,35 +80,38 @@ zip -r ../jiyi-dashi-skill.zip .
 
 ## 4. 初始化
 
+已有 Wiki 先执行 [THREE_LAYER_MIGRATION.md](THREE_LAYER_MIGRATION.md)，复用旧账本/页面、保留旧 ID 和游标，只新增 Projects 与所需字段；不要重复创建系统或重置基线。
+
 在助理对话中执行 `aime-proactive-wiki/bootstrap-task.md` 的内容。
 
 初始化应创建：
 
 - 工作情报 Wiki 文件夹；
-- 原文快照目录；
-- Wiki 页面目录；
+- raw 原文快照、wiki 事件、projects 项目目录（旧目录可映射复用）；
 - 工作情报账本；
-- 8 张多维表格；
+- 9 张多维表格；
 - 工作情报总览；
 - Wiki 索引；
 - 活动日志；
 - Scan Sources 扫描来源与游标。
 
-首次初始化只建立基线，不应批量回溯历史消息。
+仅新系统首次初始化建立基线，不批量回溯未保存历史；已有系统迁移已保存资料并保留未处理增量。
 
 ## 5. 创建定时任务
 
 创建三个任务：
 
+时区显式设为 Asia/Shanghai。优先更新现有扫描/日报/周报任务；不能同时启用旧每小时扫描和新每 10 分钟扫描。
+
 | 任务 | 频率 |
 |---|---|
-| 每小时主动情报扫描 | 工作日 09:00–20:00，每小时 |
+| 每 10 分钟主动情报扫描 | 工作日 09:00 ≤ 时间 < 20:00，每 10 分钟 |
 | 每日工作情报摘要 | 工作日 09:15 |
 | 每周工作情报周报与 Wiki 健康检查 | 每周五 17:30 |
 
 任务正文分别参考：
 
-- `aime-proactive-wiki/hourly-scan-task.md`
+- `aime-proactive-wiki/ten-minute-scan-task.md`
 - `aime-proactive-wiki/daily-brief-task.md`
 - `aime-proactive-wiki/weekly-lint-task.md`
 
@@ -116,6 +120,14 @@ zip -r ../jiyi-dashi-skill.zip .
 ```text
 本任务必须使用 information-steward Skill，也就是记忆大师主动工作情报 Wiki Skill。请严格按照该 Skill 的流程执行，不要把本任务当作普通摘要或普通问答。
 ```
+
+启用定时任务前，先完成以下预检：
+
+- Bot 已初始化，能读写飞书文档和多维表格；
+- 群聊读取链路已验证，必要时使用用户授权身份读取群消息；
+- 私聊发送链路已验证，提醒目标使用当前机器人环境可用的用户标识；
+- 会议、妙记或会议纪要能按时间窗口查询；
+- 任务 message 可审计，能明确看到扫描、信号分类、即时提醒判断、Activity Log 和运行报告要求。
 
 ## 6. 首版扫描范围建议
 
@@ -135,4 +147,3 @@ zip -r ../jiyi-dashi-skill.zip .
 - 性质不明的群。
 
 先观察 2 到 3 个工作日，再逐步扩大来源。
-

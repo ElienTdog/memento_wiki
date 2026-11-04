@@ -16,6 +16,16 @@
 - 主动触达偏好；
 - 长期关注主题。
 
+同时替换所有运行环境相关标识：
+
+- 私聊提醒目标和当前机器人可发送的用户标识；
+- 群聊、会议、妙记、文档空间和知识库扫描范围；
+- 任务名称、任务说明和运行时间；
+- Bot 名称、空间名称和权限配置；
+- 任何示例中的用户姓名、账号、`open_id`、群 ID、会议 ID 或文档 token。
+
+不要复制其他用户或其他机器人环境中的 `open_id`。新机器人必须重新验证私聊发送链路。
+
 ### 助手名称
 
 默认助理名称是“记忆大师”。如果要换名称，需要同步修改：
@@ -39,12 +49,21 @@
 
 建议默认保守启用，逐步扩大。
 
+每次复用到新用户或新团队时，先验证：
+
+- 群聊读取身份是否可用；
+- 会议和妙记是否能按时间窗口查询；
+- 多维表格超过 200 条后是否仍能完整分页读取；
+- 每 10 分钟任务是否输出 `high_signal_ingested`、`failed_sources`、`immediate_alert` 和 `activity_log`；
+- Activity Log 是否能记录即时提醒候选、命中门槛、跳过原因和发送失败。
+
 ## 不建议替换的核心结构
 
 以下结构建议保留：
 
-- 原文层 / 情报账本层 / Wiki 层；
-- Sources / Intelligence Items / Objects / Relations / Attention / Wiki Pages / Activity Log / Scan Sources；
+- raw 原文层 / wiki/entity 事件层 / project 项目层；
+- Sources / Intelligence Items / Projects / Objects / Relations / Attention / Wiki Pages / Activity Log / Scan Sources；
+- 先抽取原子工作事件，再归属到项目、问题、人物、概念或主题；
 - 事实、观点、假设、推断、决定、待办、风险分级；
 - 对象状态和用户注意力状态分离；
 - 扫描游标成功后才推进；
@@ -94,4 +113,3 @@ GitHub 仓库中保留：
 - Skill 源目录。
 
 Skill zip 建议通过 GitHub Release 发布，或由用户本地按 `docs/SETUP.md` 打包生成。
-

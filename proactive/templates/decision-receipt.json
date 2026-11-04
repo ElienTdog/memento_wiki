@@ -1,0 +1,12 @@
+{
+  "receipt_id": null,
+  "request_id": null,
+  "task_id": null,
+  "plan_revision": null,
+  "actual_operator_identity": null,
+  "original_receipt_ref": null,
+  "received_at": null,
+  "selected_option": null,
+  "approved_action_ids": [],
+  "verification": "unverified"
+}

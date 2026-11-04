@@ -1,0 +1,40 @@
+# 模板。由本人确认实际范围后启用，后台回读真实 ID 与权限。
+schema_version: 1
+authorization_version: 1
+mode: "off" # off / shadow / active
+base_capabilities: [] # 本人确认后填 read_evidence/analyze/system_records.write
+owner_identity: null
+executor_identity: null
+action_runs_url: null
+decision_inbox_url: null
+enabled_at: null
+timezone: Asia/Shanghai
+schedule: "工作日 09:00 <= 时间 < 20:00，每 10 分钟"
+max_tasks_per_run: 1
+transient_retries: 2
+rework_rounds: 2
+projects:
+  - project_id: null
+    project_url: null
+    mode: "off" # 可独立 off / shadow / active；生效模式取全局与项目两者较保守值
+    allowed_scan_source_ids: []
+    documents:
+      read_ids: []
+      create_parent_ids: []
+      update_targets: [] # 每项形如 {document_id: 实际ID, allowed_blocks: [实际区块ID]}
+    tasks:
+      read_list_ids: []
+      create_list_ids: []
+      default_assignee_identity: null # 本人确认；不得自动形成他人新承诺
+      update_targets: [] # 每项形如 {task_id: 实际ID, allowed_fields: [description, progress]}
+    routine_actions: [] # 本人确认后填 document.create/document.update/task.create/task.update
+    requires_decision:
+      - message.send_to_others
+      - scope.change
+      - commitment.change
+      - formal_deadline.change
+      - direction.change
+      - permissions.change
+      - data.delete
+      - spend
+# 创建任务的目标清单与默认负责人也要现场确认。对他人的新承诺按 requires_decision 处理。

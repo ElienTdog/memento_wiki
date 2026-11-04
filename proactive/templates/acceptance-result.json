@@ -1,0 +1,13 @@
+{
+  "task_id": null,
+  "plan_revision": null,
+  "criterion_results": [{
+    "criterion_id": null,
+    "result": "unknown",
+    "evidence_refs": [],
+    "gap": null
+  }],
+  "outcome": null,
+  "required_followup": [],
+  "resume_condition": null
+}

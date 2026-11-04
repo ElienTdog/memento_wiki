@@ -1,0 +1,4 @@
+interface:
+  display_name: "Memento 触发分析与规划"
+  short_description: "从项目变化发现有价值的工作，召回已有任务并生成有证据的执行计划"
+  default_prompt: "使用 $memento-action-planner 分析本次项目变化并规划值得推进的工作。"
